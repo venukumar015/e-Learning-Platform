@@ -42,4 +42,4 @@ Contributions are welcome! If you would like to contribute to the project, pleas
 This project is licensed under the MIT License. See the LICENSE file for more details.
 
 ## Contact
-For any questions or feedback, please reach out to us at info@learnhub.com.
+For any questions or feedback, please reach out to us at nalaparajuvenu@gmail.com.
