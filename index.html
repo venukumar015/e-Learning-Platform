@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LearnHub - E-Learning Platform</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-color: #4e73df;
+        --secondary-color: #6f42c1;
+        --dark-color: #343a40;
+        --light-color: #f8f9fa;
+        --success-color: #1cc88a;
+        --warning-color: #f6c23e;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        line-height: 1.6;
+        color: #333;
+        padding-top: 80px;
+        background-color: #f8f9fa;
+      }
+
+      .navbar {
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .navbar-brand {
+        font-weight: 700;
+        font-size: 1.5rem;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #4e73df 0%, #6f42c1 100%);
+        color: white;
+        padding: 6rem 0;
+        overflow: hidden;
+      }
+
+      .hero-content {
+        animation: fadeInUp 1s ease-out;
+      }
+
+      .hero-image {
+        animation: fadeInRight 1s ease-out;
+      }
+
+      .course-card {
+        transition: transform 0.3s, box-shadow 0.3s;
+        border: none;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      .course-card.animate {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+
+      .course-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .course-card .card-img-top {
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .feature-card {
+        transition: transform 0.3s;
+        background: white;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      .feature-card.animate {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+      }
+
+      .feature-icon {
+        color: var(--primary-color);
+      }
+
+      .testimonial-card {
+        background: white;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      .testimonial-card.animate {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+
+      .btn {
+        border-radius: 50px;
+        padding: 0.5rem 1.5rem;
+        font-weight: 500;
+        transition: all 0.3s;
+      }
+
+      .btn-primary {
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+      }
+
+      .btn-primary:hover {
+        background: #3a5fc8;
+        border-color: #3a5fc8;
+        transform: translateY(-2px);
+      }
+
+      .btn-outline-primary {
+        border-color: var(--primary-color);
+        color: var(--primary-color);
+      }
+
+      .btn-outline-primary:hover {
+        background: var(--primary-color);
+        color: white;
+      }
+
+      section {
+        padding: 5rem 0;
+      }
+
+      .auth-container {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        margin: 2rem auto;
+        max-width: 400px;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      .auth-container.animate {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+
+      .auth-tabs {
+        display: flex;
+        margin-bottom: 1.5rem;
+        border-bottom: 1px solid #dee2e6;
+      }
+
+      .auth-tab {
+        flex: 1;
+        text-align: center;
+        padding: 0.5rem;
+        cursor: pointer;
+        border-bottom: 3px solid transparent;
+      }
+
+      .auth-tab.active {
+        border-bottom: 3px solid var(--primary-color);
+        color: var(--primary-color);
+        font-weight: 600;
+      }
+
+      .auth-form {
+        display: none;
+      }
+
+      .auth-form.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .about-content,
+      .contact-content {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      .about-content.animate,
+      .contact-content.animate {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+
+      footer {
+        background: var(--dark-color) !important;
+      }
+
+      footer h5 {
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+
+      footer a {
+        transition: color 0.3s;
+      }
+
+      footer a:hover {
+        color: var(--primary-color) !important;
+      }
+
+      .social-icons a {
+        display: inline-block;
+        width: 36px;
+        height: 36px;
+        line-height: 36px;
+        text-align: center;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        margin-right: 0.5rem;
+      }
+
+      .social-icons a:hover {
+        background: var(--primary-color);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes fadeInRight {
+        from {
+          opacity: 0;
+          transform: translateX(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          padding: 4rem 0;
+          text-align: center;
+        }
+
+        .hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero .btn {
+          display: block;
+          margin: 0.5rem auto;
+          width: 80%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Section -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <i class="fas fa-graduation-cap me-2"></i>LearnHub
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#courses">Courses</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#features">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-primary ms-lg-3" href="#" id="authButton"
+                >Login/Signup</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 hero-content">
+            <h1 class="display-4 fw-bold">Learn Without Limits</h1>
+            <p class="lead">
+              Start, switch, or advance your career with thousands of courses
+              across a wide range of topics.
+            </p>
+            <div class="d-flex gap-2 flex-wrap">
+              <a href="#courses" class="btn btn-primary btn-lg"
+                >Explore Courses</a
+              >
+              <a href="#features" class="btn btn-outline-light btn-lg"
+                >Learn More</a
+              >
+            </div>
+          </div>
+          <div class="col-lg-6 hero-image">
+            <img
+              src="https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+              alt="E-Learning"
+              class="img-fluid rounded-3"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Authentication Section -->
+    <section id="auth" class="py-5 bg-light" style="display: none">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Join LearnHub Today</h2>
+          <p class="text-muted">Access your courses and track your progress</p>
+        </div>
+        <div class="auth-container">
+          <div class="auth-tabs">
+            <div class="auth-tab active" data-tab="login">Login</div>
+            <div class="auth-tab" data-tab="signup">Sign Up</div>
+          </div>
+
+          <form class="auth-form active" id="loginForm">
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">Email address</label>
+              <input
+                type="email"
+                class="form-control"
+                id="loginEmail"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="loginPassword"
+                required
+              />
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="rememberMe" />
+              <label class="form-check-label" for="rememberMe"
+                >Remember me</label
+              >
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+            <div class="text-center mt-3">
+              <a href="#" class="text-muted">Forgot password?</a>
+            </div>
+          </form>
+
+          <form class="auth-form" id="signupForm">
+            <div class="mb-3">
+              <label for="signupName" class="form-label">Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                id="signupName"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="signupEmail" class="form-label">Email address</label>
+              <input
+                type="email"
+                class="form-control"
+                id="signupEmail"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="signupPassword" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="signupPassword"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label"
+                >Confirm Password</label
+              >
+              <input
+                type="password"
+                class="form-control"
+                id="confirmPassword"
+                required
+              />
+            </div>
+            <div class="mb-3 form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="termsAgree"
+                required
+              />
+              <label class="form-check-label" for="termsAgree"
+                >I agree to the Terms & Conditions</label
+              >
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Sign Up</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-5 bg-light">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Popular Courses</h2>
+          <p class="text-muted">Browse our most popular courses</p>
+        </div>
+        <div class="row g-4">
+          <!-- Course 1 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                class="card-img-top"
+                alt="JavaScript Course"
+              />
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-2"
+                >
+                  <span class="badge bg-primary">JavaScript</span>
+                  <span class="text-warning">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                    <span class="text-muted ms-1">4.5</span>
+                  </span>
+                </div>
+                <h5 class="card-title">Modern JavaScript From Scratch</h5>
+                <p class="card-text">
+                  Learn modern JavaScript fundamentals to advanced topics with
+                  real-world projects.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span><i class="far fa-clock me-1"></i> 45 hours</span>
+                  <span
+                    ><i class="fas fa-user-graduate me-1"></i> 2.5k
+                    students</span
+                  >
+                </div>
+              </div>
+              <div
+                class="card-footer bg-transparent d-flex justify-content-between align-items-center"
+              >
+                <span class="h5 mb-0 text-primary">$49.99</span>
+                <a href="#" class="btn btn-sm btn-outline-primary"
+                  >Enroll Now</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Course 2 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                class="card-img-top"
+                alt="Python Course"
+              />
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-2"
+                >
+                  <span class="badge bg-success">Python</span>
+                  <span class="text-warning">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                    <span class="text-muted ms-1">4.0</span>
+                  </span>
+                </div>
+                <h5 class="card-title">Python for Data Science</h5>
+                <p class="card-text">
+                  Master Python for data analysis, visualization, and machine
+                  learning algorithms.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span><i class="far fa-clock me-1"></i> 60 hours</span>
+                  <span
+                    ><i class="fas fa-user-graduate me-1"></i> 1.8k
+                    students</span
+                  >
+                </div>
+              </div>
+              <div
+                class="card-footer bg-transparent d-flex justify-content-between align-items-center"
+              >
+                <span class="h5 mb-0 text-primary">$59.99</span>
+                <a href="#" class="btn btn-sm btn-outline-primary"
+                  >Enroll Now</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Course 3 -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img
+                src="https://images.unsplash.com/photo-1621839673705-6617adf9e890?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                class="card-img-top"
+                alt="Web Development Course"
+              />
+              <div class="card-body">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-2"
+                >
+                  <span class="badge bg-info">Web Dev</span>
+                  <span class="text-warning">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="text-muted ms-1">4.9</span>
+                  </span>
+                </div>
+                <h5 class="card-title">Complete Web Development Bootcamp</h5>
+                <p class="card-text">
+                  HTML, CSS, JavaScript, React, Node.js, and more. Become a
+                  full-stack developer.
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span><i class="far fa-clock me-1"></i> 85 hours</span>
+                  <span
+                    ><i class="fas fa-user-graduate me-1"></i> 3.2k
+                    students</span
+                  >
+                </div>
+              </div>
+              <div
+                class="card-footer bg-transparent d-flex justify-content-between align-items-center"
+              >
+                <span class="h5 mb-0 text-primary">$79.99</span>
+                <a href="#" class="btn btn-sm btn-outline-primary"
+                  >Enroll Now</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <a href="#" class="btn btn-outline-primary btn-lg"
+            >View All Courses</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Why Choose LearnHub?</h2>
+          <p class="text-muted">We provide the best learning experience</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card text-center p-4 rounded-3 shadow-sm">
+              <div class="feature-icon mb-3">
+                <i class="fas fa-laptop-code fa-3x text-primary"></i>
+              </div>
+              <h5>Interactive Learning</h5>
+              <p class="text-muted">
+                Engaging lessons with interactive coding exercises and real-time
+                feedback.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card text-center p-4 rounded-3 shadow-sm">
+              <div class="feature-icon mb-3">
+                <i class="fas fa-certificate fa-3x text-primary"></i>
+              </div>
+              <h5>Certification</h5>
+              <p class="text-muted">
+                Earn recognized certificates upon completion of your courses.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card text-center p-4 rounded-3 shadow-sm">
+              <div class="feature-icon mb-3">
+                <i class="fas fa-users fa-3x text-primary"></i>
+              </div>
+              <h5>Expert Instructors</h5>
+              <p class="text-muted">
+                Learn from industry professionals with years of experience.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="feature-card text-center p-4 rounded-3 shadow-sm">
+              <div class="feature-icon mb-3">
+                <i class="fas fa-mobile-alt fa-3x text-primary"></i>
+              </div>
+              <h5>Mobile Access</h5>
+              <p class="text-muted">
+                Learn on the go with our mobile-friendly platform and app.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="about-content">
+              <h2 class="fw-bold mb-4">About LearnHub</h2>
+              <p class="lead">
+                LearnHub is a leading online learning platform dedicated to
+                providing high-quality education to students worldwide.
+              </p>
+              <p>
+                Founded in 2018, we've helped over 500,000 students acquire new
+                skills, advance their careers, and pursue their passions. Our
+                courses are designed by industry experts and taught by
+                experienced instructors.
+              </p>
+              <p>
+                We believe that education should be accessible to everyone,
+                which is why we offer a wide range of free and affordable
+                courses across various disciplines.
+              </p>
+              <div class="d-flex mt-4">
+                <div class="me-4 text-center">
+                  <h3 class="text-primary fw-bold">500K+</h3>
+                  <p class="text-muted">Students</p>
+                </div>
+                <div class="me-4 text-center">
+                  <h3 class="text-primary fw-bold">200+</h3>
+                  <p class="text-muted">Courses</p>
+                </div>
+                <div class="text-center">
+                  <h3 class="text-primary fw-bold">50+</h3>
+                  <p class="text-muted">Instructors</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <img
+              src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=700&q=80"
+              alt="About LearnHub"
+              class="img-fluid rounded-3"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">What Our Students Say</h2>
+          <p class="text-muted">Hear from our successful learners</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="testimonial-card p-4 rounded-3 shadow-sm h-100">
+              <div class="d-flex align-items-center mb-3">
+                <img
+                  src="https://randomuser.me/api/portraits/women/45.jpg"
+                  alt="Student"
+                  class="rounded-circle me-3"
+                  width="60"
+                />
+                <div>
+                  <h5 class="mb-0">Sarah Johnson</h5>
+                  <p class="text-muted mb-0">Web Developer</p>
+                </div>
+              </div>
+              <p class="text-muted">
+                "The web development course completely transformed my career. I
+                went from beginner to landing a job in 6 months!"
+              </p>
+              <div class="text-warning">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card p-4 rounded-3 shadow-sm h-100">
+              <div class="d-flex align-items-center mb-3">
+                <img
+                  src="https://randomuser.me/api/portraits/men/32.jpg"
+                  alt="Student"
+                  class="rounded-circle me-3"
+                  width="60"
+                />
+                <div>
+                  <h5 class="mb-0">Michael Chen</h5>
+                  <p class="text-muted mb-0">Data Analyst</p>
+                </div>
+              </div>
+              <p class="text-muted">
+                "The Python for Data Science course gave me the practical skills
+                I needed to advance in my career. The projects were especially
+                valuable."
+              </p>
+              <div class="text-warning">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card p-4 rounded-3 shadow-sm h-100">
+              <div class="d-flex align-items-center mb-3">
+                <img
+                  src="https://randomuser.me/api/portraits/women/68.jpg"
+                  alt="Student"
+                  class="rounded-circle me-3"
+                  width="60"
+                />
+                <div>
+                  <h5 class="mb-0">Jessica Williams</h5>
+                  <p class="text-muted mb-0">Frontend Developer</p>
+                </div>
+              </div>
+              <p class="text-muted">
+                "I loved the interactive nature of the JavaScript course. Being
+                able to practice directly in the browser was a game-changer for
+                my learning."
+              </p>
+              <div class="text-warning">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Contact Us</h2>
+          <p class="text-muted">We'd love to hear from you</p>
+        </div>
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div class="contact-content bg-white p-5 rounded-3 shadow-sm">
+              <form id="contactForm">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="name" class="form-label">Your Name</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="name"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Your Email</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="subject" class="form-label">Subject</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="subject"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="message" class="form-label">Your Message</label>
+                  <textarea
+                    class="form-control"
+                    id="message"
+                    rows="5"
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4">
+            <h5 class="mb-3">
+              <i class="fas fa-graduation-cap me-2"></i> LearnHub
+            </h5>
+            <p>
+              LearnHub provides high-quality online courses to help you develop
+              skills and advance your career.
+            </p>
+            <div class="social-icons">
+              <a href="#" class="text-white me-2"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="text-white me-2"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" class="text-white me-2"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+              <a href="#" class="text-white me-2"
+                ><i class="fab fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-6 mb-4">
+            <h5 class="mb-3">Quick Links</h5>
+            <ul class="list-unstyled">
+              <li class="mb-1">
+                <a href="#" class="text-white text-decoration-none">Home</a>
+              </li>
+              <li class="mb-1">
+                <a href="#courses" class="text-white text-decoration-none"
+                  >Courses</a
+                >
+              </li>
+              <li class="mb-1">
+                <a href="#features" class="text-white text-decoration-none"
+                  >Features</a
+                >
+              </li>
+              <li class="mb-1">
+                <a href="#about" class="text-white text-decoration-none"
+                  >About Us</a
+                >
+              </li>
+              <li class="mb-1">
+                <a href="#contact" class="text-white text-decoration-none"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h5 class="mb-3">Popular Categories</h5>
+            <ul class="list-unstyled">
+              <li class="mb-1">
+                <a href="#" class="text-white text-decoration-none"
+                  >Web Development</a
+                >
+              </li>
+              <li class="mb-1">
+                <a href="#" class="text-white text-decoration-none"
+                  >Data Science</a
+                >
+              </li>
+              <li class="mb-1">
+                <a href="#" class="text-white text-decoration-none"
+                  >Programming</a
+                >
+              </li>
+              <li class="mb-1">
+                <a href="#" class="text-white text-decoration-none">Business</a>
+              </li>
+              <li class="mb-1">
+                <a href="#" class="text-white text-decoration-none">Design</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h5 class="mb-3">Contact Us</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2">
+                <i class="fas fa-map-marker-alt me-2"></i> 123 Education St,
+                Learn City
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-phone me-2"></i> (123) 456-7890
+              </li>
+              <li class="mb-2">
+                <i class="fas fa-envelope me-2"></i> info@learnhub.com
+              </li>
+            </ul>
+          </div>
+        </div>
+        <hr class="my-4" />
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0">&copy; 2023 LearnHub. All rights reserved.</p>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <a href="#" class="text-white text-decoration-none me-3"
+              >Privacy Policy</a
+            >
+            <a href="#" class="text-white text-decoration-none"
+              >Terms of Service</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Authentication functionality
+        const authButton = document.getElementById("authButton");
+        const authSection = document.getElementById("auth");
+        const authTabs = document.querySelectorAll(".auth-tab");
+        const authForms = document.querySelectorAll(".auth-form");
+
+        authButton.addEventListener("click", function (e) {
+          e.preventDefault();
+          authSection.style.display = "block";
+          setTimeout(() => {
+            document.querySelector(".auth-container").classList.add("animate");
+          }, 10);
+          window.scrollTo({
+            top: authSection.offsetTop - 80,
+            behavior: "smooth",
+          });
+        });
+
+        authTabs.forEach((tab) => {
+          tab.addEventListener("click", function () {
+            const tabName = this.getAttribute("data-tab");
+
+            // Update active tab
+            authTabs.forEach((t) => t.classList.remove("active"));
+            this.classList.add("active");
+
+            // Show corresponding form
+            authForms.forEach((form) => {
+              form.classList.remove("active");
+              if (form.id === `${tabName}Form`) {
+                form.classList.add("active");
+              }
+            });
+          });
+        });
+
+        // Form validation
+        document
+          .getElementById("loginForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            if (email && password) {
+              alert("Login successful! Redirecting to dashboard...");
+              // In a real application, you would handle the login process here
+            }
+          });
+
+        document
+          .getElementById("signupForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("signupName").value;
+            const email = document.getElementById("signupEmail").value;
+            const password = document.getElementById("signupPassword").value;
+            const confirmPassword =
+              document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+              alert("Passwords do not match!");
+              return;
+            }
+
+            if (name && email && password) {
+              alert("Account created successfully! Welcome to LearnHub.");
+              // In a real application, you would handle the signup process here
+            }
+          });
+
+        document
+          .getElementById("contactForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const subject = document.getElementById("subject").value;
+            const message = document.getElementById("message").value;
+
+            if (name && email && subject && message) {
+              alert(
+                "Thank you for your message! We will get back to you soon."
+              );
+              this.reset();
+            }
+          });
+
+        // Animation on scroll
+        function animateOnScroll() {
+          const elements = document.querySelectorAll(
+            ".course-card, .feature-card, .testimonial-card, .about-content, .contact-content"
+          );
+
+          elements.forEach((element) => {
+            const elementPosition = element.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.3;
+
+            if (elementPosition < screenPosition) {
+              element.classList.add("animate");
+            }
+          });
+        }
+
+        // Initialize animations
+        window.addEventListener("scroll", animateOnScroll);
+        animateOnScroll(); // Trigger once on load
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll("a.nav-link").forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+
+            const targetId = this.getAttribute("href");
+            if (targetId.startsWith("#")) {
+              const targetElement = document.querySelector(targetId);
+              if (targetElement) {
+                window.scrollTo({
+                  top: targetElement.offsetTop - 80,
+                  behavior: "smooth",
+                });
+              }
+            }
+          });
+        });
+
+        // Course card click event
+        const courseCards = document.querySelectorAll(".course-card");
+        courseCards.forEach((card) => {
+          card.addEventListener("click", function () {
+            const courseTitle = this.querySelector(".card-title").textContent;
+            alert(
+              `You selected: ${courseTitle}\nIn a real application, you would be redirected to the course details page.`
+            );
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
